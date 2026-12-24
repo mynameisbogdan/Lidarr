@@ -76,10 +76,10 @@ namespace NzbDrone.Core.MediaCover
 
             if (coverEntity == MediaCoverEntity.Album)
             {
-                return Path.Combine(GetAlbumCoverPath(entityId), coverType.ToString().ToLower() + heightSuffix + GetExtension(coverType, extension));
+                return Path.Combine(GetAlbumCoverPath(entityId), coverType.ToString().ToLowerInvariant() + heightSuffix + GetExtension(coverType, extension));
             }
 
-            return Path.Combine(GetArtistCoverPath(entityId), coverType.ToString().ToLower() + heightSuffix + GetExtension(coverType, extension));
+            return Path.Combine(GetArtistCoverPath(entityId), coverType.ToString().ToLowerInvariant() + heightSuffix + GetExtension(coverType, extension));
         }
 
         public void ConvertToLocalUrls(int entityId, MediaCoverEntity coverEntity, ICollection<MediaCover> covers)
@@ -111,11 +111,11 @@ namespace NzbDrone.Core.MediaCover
 
                 if (coverEntity == MediaCoverEntity.Album)
                 {
-                    mediaCover.Url = _configFileProvider.UrlBase + @"/MediaCover/Albums/" + entityId + "/" + mediaCover.CoverType.ToString().ToLower() + GetExtension(mediaCover.CoverType, mediaCover.Extension);
+                    mediaCover.Url = _configFileProvider.UrlBase + @"/MediaCover/Albums/" + entityId + "/" + mediaCover.CoverType.ToString().ToLowerInvariant() + GetExtension(mediaCover.CoverType, mediaCover.Extension);
                 }
                 else
                 {
-                    mediaCover.Url = _configFileProvider.UrlBase + @"/MediaCover/" + entityId + "/" + mediaCover.CoverType.ToString().ToLower() + GetExtension(mediaCover.CoverType, mediaCover.Extension);
+                    mediaCover.Url = _configFileProvider.UrlBase + @"/MediaCover/" + entityId + "/" + mediaCover.CoverType.ToString().ToLowerInvariant() + GetExtension(mediaCover.CoverType, mediaCover.Extension);
                 }
 
                 if (_diskProvider.FileExists(filePath))
@@ -355,7 +355,7 @@ namespace NzbDrone.Core.MediaCover
             return coverType switch
             {
                 MediaCoverTypes.Clearlogo => ".png",
-                _ => defaultExtension
+                _ => defaultExtension.ToLowerInvariant(),
             };
         }
 

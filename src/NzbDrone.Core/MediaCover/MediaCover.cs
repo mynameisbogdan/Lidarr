@@ -27,20 +27,19 @@ namespace NzbDrone.Core.MediaCover
 
     public class MediaCover : MemberwiseEquatable<MediaCover>, IEmbeddedDocument
     {
-        private string _remoteUrl;
-
         public MediaCoverTypes CoverType { get; set; }
         public string Url { get; set; }
+
         public string RemoteUrl
         {
-            get => _remoteUrl;
+            get;
             set
             {
-                _remoteUrl = value;
+                field = value;
 
                 if (Extension.IsNullOrWhiteSpace())
                 {
-                    Extension = Path.GetExtension(value);
+                    Extension = Path.GetExtension(value).ToLowerInvariant();
                 }
             }
         }

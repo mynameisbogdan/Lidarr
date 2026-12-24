@@ -43,9 +43,13 @@ namespace NzbDrone.Core.Test.MediaCoverTests
             Mocker.GetMock<IHttpClient>().Setup(c => c.Head(It.IsAny<HttpRequest>())).Returns(_httpResponse);
         }
 
-        [TestCase(".png")]
-        [TestCase(".jpg")]
-        public void should_convert_cover_urls_to_local(string extension)
+        [TestCase(".png", ".png")]
+        [TestCase(".jpg", ".jpg")]
+        [TestCase(".jpeg", ".jpeg")]
+        [TestCase(".PNG", ".png")]
+        [TestCase(".JPG", ".jpg")]
+        [TestCase(".JPEG", ".jpeg")]
+        public void should_convert_cover_urls_to_local(string extension, string expectedExtension)
         {
             var covers = new List<MediaCover.MediaCover>
                 {
@@ -64,12 +68,16 @@ namespace NzbDrone.Core.Test.MediaCoverTests
 
             Subject.ConvertToLocalUrls(12, MediaCoverEntity.Artist, covers);
 
-            covers.Single().Url.Should().Be("/MediaCover/12/banner" + extension + "?lastWrite=1234");
+            covers.Single().Url.Should().Be("/MediaCover/12/banner" + expectedExtension + "?lastWrite=1234");
         }
 
-        [TestCase(".png")]
-        [TestCase(".jpg")]
-        public void convert_to_local_url_should_not_change_extension(string extension)
+        [TestCase(".png", ".png")]
+        [TestCase(".jpg", ".jpg")]
+        [TestCase(".jpeg", ".jpeg")]
+        [TestCase(".PNG", ".png")]
+        [TestCase(".JPG", ".jpg")]
+        [TestCase(".JPEG", ".jpeg")]
+        public void convert_to_local_url_should_not_change_extension(string extension, string expectedExtension)
         {
             var covers = new List<MediaCover.MediaCover>
                 {
@@ -88,12 +96,16 @@ namespace NzbDrone.Core.Test.MediaCoverTests
 
             Subject.ConvertToLocalUrls(12, MediaCoverEntity.Artist, covers);
 
-            covers.Single().Extension.Should().Be(extension);
+            covers.Single().Extension.Should().Be(expectedExtension);
         }
 
-        [TestCase(".png")]
-        [TestCase(".jpg")]
-        public void should_convert_album_cover_urls_to_local(string extension)
+        [TestCase(".png", ".png")]
+        [TestCase(".jpg", ".jpg")]
+        [TestCase(".jpeg", ".jpeg")]
+        [TestCase(".PNG", ".png")]
+        [TestCase(".JPG", ".jpg")]
+        [TestCase(".JPEG", ".jpeg")]
+        public void should_convert_album_cover_urls_to_local(string extension, string expectedExtension)
         {
             var covers = new List<MediaCover.MediaCover>
                 {
@@ -112,12 +124,16 @@ namespace NzbDrone.Core.Test.MediaCoverTests
 
             Subject.ConvertToLocalUrls(6, MediaCoverEntity.Album, covers);
 
-            covers.Single().Url.Should().Be("/MediaCover/Albums/6/disc" + extension + "?lastWrite=1234");
+            covers.Single().Url.Should().Be("/MediaCover/Albums/6/disc" + expectedExtension + "?lastWrite=1234");
         }
 
-        [TestCase(".png")]
-        [TestCase(".jpg")]
-        public void should_convert_media_urls_to_local_without_time_if_file_doesnt_exist(string extension)
+        [TestCase(".png", ".png")]
+        [TestCase(".jpg", ".jpg")]
+        [TestCase(".jpeg", ".jpeg")]
+        [TestCase(".PNG", ".png")]
+        [TestCase(".JPG", ".jpg")]
+        [TestCase(".JPEG", ".jpeg")]
+        public void should_convert_media_urls_to_local_without_time_if_file_doesnt_exist(string extension, string expectedExtension)
         {
             var covers = new List<MediaCover.MediaCover>
                 {
@@ -137,7 +153,7 @@ namespace NzbDrone.Core.Test.MediaCoverTests
 
             Subject.ConvertToLocalUrls(12, MediaCoverEntity.Artist, covers);
 
-            covers.Single().Url.Should().Be("/MediaCover/12/banner" + extension);
+            covers.Single().Url.Should().Be("/MediaCover/12/banner" + expectedExtension);
         }
 
         [Test]
